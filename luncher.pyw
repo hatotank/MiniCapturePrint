@@ -7,9 +7,11 @@ base_dir = Path(__file__).resolve().parent
 src_dir = base_dir / "src"
 
 # ダウンロードスクリプト
-subprocess.run(
+result = subprocess.run(
     [sys.executable, str(src_dir / "download_tool.py")]
 )
+if result.returncode != 0:
+    raise SystemExit(result.returncode)
 
 # GUI本体
 subprocess.Popen(
